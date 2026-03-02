@@ -146,3 +146,39 @@ exclude file like node_modules from ts config
 
 "include": ["src"],
 	"exclude": ["node_modules"]
+
+
+# add a model in schema.prisma file then
+
+ pnpm dlx prisma migrate dev --name init
+
+ to migrate
+
+- after successfully mograte it will create a migrations folder inside prisma folder
+
+then to generate
+
+# Now run the following command to generate the Prisma Client:
+pnpm dlx prisma generate
+
+if we now generate it will generate the folder inside root folder but we need to  change it to our src folder
+  output   = "../src/generated/prisma"
+
+# 7. Instantiate Prisma Client
+Now that you have all the dependencies installed, you can instantiate Prisma Client. You need to pass an instance of the Prisma ORM driver adapter adapter to the PrismaClient constructor:
+
+lib/prisma.ts
+
+# config  file
+`
+import 'dotenv/config'
+import { PrismaPg } from '@prisma/adapter-pg'
+import { PrismaClient } from '../../generated/prisma/client'
+
+const connectionString = `${process.env.DATABASE_URL}`
+
+const adapter = new PrismaPg({ connectionString })
+const prisma = new PrismaClient({ adapter })
+
+export { prisma }
+`
