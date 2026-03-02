@@ -1,0 +1,101 @@
+Step-01:
+npm init -y
+
+step 02:
+tsc  --init
+
+step 03:
+add .gitignore file and setup all ignore file for github
+
+step 03:
+install all dependencies and Dev-dependencies
+
+pnpm add express
+pnpm add -D typescript @types/node @types/express
+
+
+setup tsc file:
+{
+	"compilerOptions": {
+		"module": "commonjs",
+		"rootDir": "./src",
+		"outDir": "./dist",
+		"strict": true,
+		"esModuleInterop": true,
+		"skipLibCheck": true,
+		"forceConsistentCasingInFileNames": true
+	}
+}
+
+add folder structure:
+/src
+    - server.ts
+    - app.ts
+/dist it will create automatically
+
+
+// setup server.ts file
+follow the below blog's setup 06:
+https://dev.to/justwonder/setting-up-an-express-typescript-server-a-step-by-step-guide-gic
+
+// add script
+"scripts": {
+		"start": "node dist/server.js",
+		"build": "tsc",
+		"dev": "tsx watch src/server.ts",
+		"test": "echo \"Error: no test specified\" && exit 1"
+	},
+
+here we will use tsx for run project in dev mode:
+pnpm add -D tsx
+
+
+now run project:
+in dev mode: pnpm dev
+to build:  pnpm build
+to run build: pnpm start
+
+
+now setup app.ts file and create bootstrap function in server.ts file to run project.
+add dotenv file and add  environment variables in .env file
+
+setup folder structure:
+
+-📁 dist/
+-📁 node_modules/
+-📁 src/
+	-📁 app
+		-📁 lib
+		-📁 module
+	-🗃️ app.ts
+	-🗃️ server.ts
+- 🗃️ .env
+- 🗃️ .gitignore
+- 🗃️ package.json
+- 🗃️ lock file
+- 🗃️ tsconfig.json
+
+setup eslint:
+https://typescript-eslint.io/getting-started
+pnpm add --save-dev eslint @eslint/js typescript typescript-eslint
+
+create eslint.config.mjs file and add the following file:
+// @ts-check
+
+import eslint from '@eslint/js';
+import { defineConfig } from 'eslint/config';
+import tseslint from 'typescript-eslint';
+
+export default defineConfig(
+  eslint.configs.recommended,
+  tseslint.configs.recommended,
+);
+
+add this script
+"lint": "eslint .",
+
+run the command
+after that ignore the dist folder to ignore js files
+so for that modify the command to this:
+"lint": "eslint ./src/**/*",
+
